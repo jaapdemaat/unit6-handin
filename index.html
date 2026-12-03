@@ -1199,6 +1199,8 @@ header.top .intro p.jump{ max-width:none; }
 @media print{ .controls, .xs .x{ display:none !important; } }
 
 /* ---------- hand-in page ---------- */
+/* Unit 6 colour (green) instead of the Block 1 magenta */
+:root{ --purple:#1d7a57; --purple-deep:#145c41; --purple-tint:#eaf7f1; --purple-tint-2:#cdeadc; --border:#dbe7e1; --sem-tint:#eef5f1; }
 :root{ --pt:#665a62; --ptt:#f3f1f3; --l1:#2a5d9b; --l1t:#e9f1fa; --l2:#5546c8; --l2t:#f0eefb; --l3:#b5651d; --l3t:#fbf1e6; --fo:#1d7a57; --fot:#eaf7f1; --ld:#8f1f4b; --ldt:#fbedf2; }
 .k-pt{ --c:var(--pt); --t:var(--ptt); } .k-l1{ --c:var(--l1); --t:var(--l1t); } .k-l2{ --c:var(--l2); --t:var(--l2t); }
 .k-l3{ --c:var(--l3); --t:var(--l3t); } .k-fo{ --c:var(--fo); --t:var(--fot); } .k-ld{ --c:var(--ld); --t:var(--ldt); }
@@ -1213,6 +1215,7 @@ section{ scroll-margin-top:16px; }
 .fact .v{ font-size:1.05rem; font-weight:800; line-height:1.2; margin-top:4px; }
 .fact.dl{ border-color:var(--deadline); background:#fdf0f2; }
 .fact.dl .v{ color:var(--deadline); }
+a.fact:hover{ background:#fbe3e7; }
 .fact .cd{ display:inline-block; margin-top:6px; font-size:.72rem; font-weight:700; border-radius:999px; padding:2px 9px; background:var(--deadline); color:#fff; }
 @media (max-width:1050px){ .facts{ grid-template-columns:repeat(3,minmax(0,1fr)); } }
 @media (max-width:560px){ .facts{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
@@ -1239,17 +1242,18 @@ section{ scroll-margin-top:16px; }
 .legend span{ display:inline-flex; align-items:center; gap:6px; }
 .legend i{ width:12px; height:12px; border-radius:3px; background:var(--t); border:1px solid var(--c); }
 .sb{ border:1px solid var(--border); border-radius:12px; background:var(--paper); overflow:hidden; }
-.sbrow{ display:grid; grid-template-columns:130px 1fr; gap:12px; align-items:center; padding:12px 14px; border-top:1px solid var(--border); }
+.sbrow{ display:grid; grid-template-columns:minmax(0,1fr); gap:8px; padding:14px 16px; border-top:1px solid var(--border); }
 .sbrow:first-child{ border-top:0; }
-.sbrow .rl{ font-weight:700; font-size:.9rem; } .sbrow .rl small{ display:block; font-weight:500; color:var(--muted); font-size:.76rem; }
-.pages{ display:flex; gap:6px; }
-.grp{ display:flex; gap:3px; min-width:0; border:0; padding:0; background:none; cursor:pointer; font:inherit; border-radius:8px; }
-.pgt{ flex:1 1 0; min-width:0; aspect-ratio:16/9; border-radius:4px; background:var(--t); border:1px solid var(--c); color:var(--c); font-size:.68rem; font-weight:700; display:flex; flex-direction:column; justify-content:space-between; padding:3px 4px; text-align:left; line-height:1; }
-.pgt b{ font-size:.58rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
+.sbrow .rl{ font-weight:700; font-size:.95rem; } .sbrow .rl small{ display:inline; margin-left:8px; font-weight:500; color:var(--muted); font-size:.8rem; }
+.pages{ display:flex; gap:10px; }
+.grp{ display:flex; gap:5px; min-width:0; border:0; padding:0; background:none; cursor:pointer; font:inherit; border-radius:8px; }
+.pgt{ flex:1 1 0; min-width:0; aspect-ratio:16/9; border-radius:6px; background:var(--t); border:1.5px solid var(--c); color:var(--c); font-size:1.05rem; font-weight:800; display:flex; flex-direction:column; justify-content:space-between; padding:7px 8px; text-align:left; line-height:1; }
+.pgt b{ font-size:.68rem; font-weight:700; text-transform:uppercase; letter-spacing:.03em; }
 .grp:hover .pgt{ background:#fff; }
 .grp[aria-expanded="true"]{ outline:2px solid var(--ink); outline-offset:2px; }
-.sb .xs{ margin:0 14px 12px; }
-@media (max-width:700px){ .sbrow{ grid-template-columns:1fr; } .pages{ gap:3px; } .grp{ gap:2px; } .pgt b{ display:none; } .pgt{ padding:2px 3px; font-size:.6rem; } }
+.sb .xs{ margin:0 16px 14px; }
+@media (max-width:900px){ .pages{ gap:6px; } .grp{ gap:3px; } .pgt{ font-size:.85rem; padding:5px 6px; } .pgt b{ font-size:.58rem; } }
+@media (max-width:600px){ .pages{ flex-wrap:wrap; gap:8px; } .grp{ flex:none !important; gap:3px; } .pgt{ flex:none; width:46px; padding:4px 5px; font-size:.8rem; } .pgt b{ font-size:.52rem; } .pages > span{ display:none; } }
 /* numbered how-to */
 .howto{ list-style:none; counter-reset:h; padding:0; margin:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
 .howto li{ counter-increment:h; border:1px solid var(--border); border-radius:12px; padding:12px 14px 12px 50px; position:relative; background:#fff; font-size:.9rem; }
@@ -1308,8 +1312,8 @@ section{ scroll-margin-top:16px; }
     <h1>Unit 6: Hand-in Guidance<span class="sub">GCD Platforms 02 · BA Graphic Communication Design · Central Saint Martins · 2026–27</span></h1>
   </div>
   <div class="wrap intro">
-    <p>Hand in <strong>one PDF portfolio</strong> covering both Unit 6 projects on Moodle by <strong>Tuesday 26 January 2027, before 13:00</strong>. It summarises a completed set of projects, including documentation of your development process and outcomes. Click the pages, steps and questions below for more.</p>
-    <p class="jump"><a href="#glance">At a glance</a><a href="#dates">Key dates</a><a href="#los">Learning outcomes</a><a href="#plan">1 · Plan</a><a href="#make">2 · Make</a><a href="#submit">3 · Submit</a><a href="#after">4 · After you submit</a><a href="#faq">FAQ</a><span class="sep"></span><a href="https://moodle.arts.ac.uk/course/view.php?id=91154" target="_blank" rel="noopener">Unit 6 on Moodle ↗</a><a href="https://jaapdemaat.github.io/stage2-timetable/" target="_blank" rel="noopener">Stage 2 timetable ↗</a><a href="https://jaapdemaat.github.io/unit5-workshops/referencing/" target="_blank" rel="noopener">Referencing ↗</a><a href="https://padlet.com/artslondon/stage-2-lecture-2026-27-njr6wkp9jubs7brf" target="_blank" rel="noopener">Lecture Padlet ↗</a></p>
+    <p>Hand in <strong>one PDF portfolio</strong> covering both Unit 6 projects on Moodle. <strong>The deadline and all assessment dates are on Moodle.</strong> It summarises a completed set of projects, including documentation of your development process and outcomes. Click the pages, steps and questions below for more.</p>
+    <p class="jump"><a href="#glance">At a glance</a><a href="#los">Learning outcomes</a><a href="#plan">1 · Plan</a><a href="#make">2 · Make</a><a href="#submit">3 · Submit</a><a href="#after">4 · After you submit</a><a href="#faq">FAQ</a><span class="sep"></span><a href="https://moodle.arts.ac.uk/course/view.php?id=91154" target="_blank" rel="noopener">Unit 6 on Moodle ↗</a><a href="https://jaapdemaat.github.io/stage2-timetable/" target="_blank" rel="noopener">Stage 2 timetable ↗</a><a href="https://jaapdemaat.github.io/unit5-workshops/referencing/" target="_blank" rel="noopener">Referencing ↗</a><a href="https://padlet.com/artslondon/stage-2-lecture-2026-27-njr6wkp9jubs7brf" target="_blank" rel="noopener">Lecture Padlet ↗</a></p>
   </div>
 </header>
 
@@ -1324,19 +1328,10 @@ section{ scroll-margin-top:16px; }
         <div class="fact"><div class="k">Length</div><div class="v">Up to 26 pages</div></div>
         <div class="fact"><div class="k">File size</div><div class="v">Under 100 MB</div></div>
         <div class="fact"><div class="k">Submit</div><div class="v">Moodle (Turnitin)</div></div>
-        <div class="fact dl"><div class="k">Deadline</div><div class="v">Tue 26 Jan 2027, before 13:00</div><span class="cd" id="cd"></span></div>
+        <a class="fact dl" href="https://moodle.arts.ac.uk/course/view.php?id=91154" target="_blank" rel="noopener" style="text-decoration:none;color:inherit"><div class="k">Deadline</div><div class="v">On Moodle ↗</div></a>
       </div>
     </section>
 
-    <section id="dates">
-      <h2 class="section-title">Key dates</h2>
-      <div class="steps">
-        <div class="step dl"><span class="n">1</span><h3>Hand-in deadline</h3><div class="when">Tue 26 January 2027, before 13:00 (UK time)</div><div class="where">Moodle</div></div>
-        <div class="step"><span class="n">2</span><h3>Indicative grade + feedback</h3><div class="when">By Tue 16 February 2027</div><div class="where">Assessment Feedback on Moodle</div></div>
-        <div class="step"><span class="n">3</span><h3>Final grade</h3><div class="when">Within two weeks of the Exam Board</div><div class="where">MyAssessments</div></div>
-      </div>
-      <p class="moodle-note">If a date on Moodle ever differs from this guidance, follow Moodle: Stage 2 › Unit 6: Submission area and dates.</p>
-    </section>
 
     <section id="los">
       <h2 class="section-title">Learning outcomes</h2>
@@ -1424,7 +1419,7 @@ section{ scroll-margin-top:16px; }
       <h3 style="margin:22px 0 6px">How to upload</h3>
       <p>Log in to Moodle and go to Stage 2 › Unit 6: Submission area and dates.</p>
       <div class="tblw"><table class="tbl"><thead><tr><th>Submission type</th><th>File type</th><th>Submission method</th><th>Deadline</th><th>File name</th></tr></thead><tbody>
-        <tr><td>Portfolio</td><td>PDF (maximum file size 100 MB)</td><td>Online via the Turnitin/Moodle assignment</td><td><strong>Tuesday 26 January 2027, before 13:00 (UK time)</strong></td><td><span class="cap">Unit6_FirstnameSurname_IDnumber</span><br><span class="note">e.g. Unit6_JoeBloggs_1234567</span></td></tr>
+        <tr><td>Portfolio</td><td>PDF (maximum file size 100 MB)</td><td>Online via the Turnitin/Moodle assignment</td><td><a href="https://moodle.arts.ac.uk/course/view.php?id=91154" target="_blank" rel="noopener">See Moodle ↗</a></td><td><span class="cap">Unit6_FirstnameSurname_IDnumber</span><br><span class="note">e.g. Unit6_JoeBloggs_1234567</span></td></tr>
       </tbody></table></div>
       <p style="margin-top:10px">Moodle will not accept a file over 100 MB. For technical help with online submissions or compressing your file, see the Submitting your work online guide on Moodle. Any queries about your assessment, or problems submitting: <a href="mailto:gcdadmin@arts.ac.uk">gcdadmin@arts.ac.uk</a>.</p>
     </section>
@@ -1435,7 +1430,7 @@ section{ scroll-margin-top:16px; }
       <div class="flow">
         <div class="fs"><div class="n">Step 1</div><h3>Your platform tutors mark it</h3><p>In pairs, against LO1, LO2 and LO3.</p></div>
         <div class="fs"><div class="n">Step 2</div><h3>Grades are moderated</h3><p>GCD staff who don’t teach on Unit 6 cross-check a sample across the platforms, so grades are fair and consistent.</p></div>
-        <div class="fs you"><div class="n">Step 3 · By Tue 16 Feb 2027</div><h3>Indicative grade + feedback</h3><p>In Assessment Feedback on Moodle. It can still change until the Exam Board.</p></div>
+        <div class="fs you"><div class="n">Step 3</div><h3>Indicative grade + feedback</h3><p>In Assessment Feedback on Moodle (date on Moodle). It can still change until the Exam Board.</p></div>
         <div class="fs"><div class="n">Step 4</div><h3>The Exam Board confirms</h3><p>It agrees final grades and applies late penalties and Extenuating Circumstances decisions.</p></div>
         <div class="fs you"><div class="n">Step 5</div><h3>Your final grade</h3><p>Released in MyAssessments within two weeks of the Exam Board.</p></div>
       </div>
@@ -1473,21 +1468,13 @@ section{ scroll-margin-top:16px; }
 </div>
 
 <footer>
-  <div class="wrap"><p>If a date on Moodle ever differs from this guidance, follow Moodle. Questions about your assessment: <a href="mailto:gcdadmin@arts.ac.uk">gcdadmin@arts.ac.uk</a>.</p>
+  <div class="wrap"><p>Deadlines and assessment dates are on Moodle: Stage 2 › Unit 6: Submission area and dates. Questions about your assessment: <a href="mailto:gcdadmin@arts.ac.uk">gcdadmin@arts.ac.uk</a>.</p>
   <p class="rights">Teaching materials developed by Jaap de Maat for BA Graphic Communication Design, Central Saint Martins, University of the Arts London. Shared for educational reference. Rights in course materials may be held by UAL. All rights reserved: no part may be reproduced or reused without written permission.</p></div>
 </footer>
 
 <script>
 {
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-/* countdown to the deadline */
-const DL = new Date('2027-01-26T13:00:00');
-const qd = new URLSearchParams(location.search).get('date');
-const now = qd ? new Date(qd+'T09:00:00') : new Date();
-{ const d0 = new Date(now.getFullYear(), now.getMonth(), now.getDate()), d1 = new Date(2027,0,26);
-  const n = Math.round((d1 - d0) / 864e5), cd = document.getElementById('cd');
-  cd.textContent = now > DL ? 'Passed' : n===0 ? 'Today' : n===1 ? 'Tomorrow' : n < 14 ? 'In '+n+' days' : 'In '+Math.round(n/7)+' weeks'; }
-
 /* storyboard */
 const KINDS = {
   pt:{name:'Title page', t:'Title page', body:'A title page for each project, with your full name, the platform, the brief and/or a short description to introduce your project.'},
@@ -1518,7 +1505,7 @@ document.getElementById('sb').addEventListener('click', ev => {
 document.addEventListener('keydown', ev => { if (ev.key==='Escape' && open){ const t = open; closeX(); t.focus({preventScroll:true}); } });
 
 /* checklist, saved per browser */
-const ITEMS = ['One PDF containing both projects','Up to 26 pages, landscape 1920 × 1080 px','A title page for each project: full name, platform, brief and/or short description','Short annotations (approx. 50–75 words) with clear imagery','Evidence for LO1, LO2 and LO3 in each project','2 pages on Lectures & Debates','Every image or piece of work by someone else, including teammates, has a numbered caption with its source','Compressed to under 100 MB','Named Unit6_FirstnameSurname_IDnumber','Using the Adjusted Assessment deadline? Emailed gcdadmin@arts.ac.uk at least 2 weeks before the standard deadline','Ready to upload to Moodle › Stage 2 › Unit 6: Submission area and dates, before 13:00 on Tuesday 26 January 2027'];
+const ITEMS = ['One PDF containing both projects','Up to 26 pages, landscape 1920 × 1080 px','A title page for each project: full name, platform, brief and/or short description','Short annotations (approx. 50–75 words) with clear imagery','Evidence for LO1, LO2 and LO3 in each project','2 pages on Lectures & Debates','Every image or piece of work by someone else, including teammates, has a numbered caption with its source','Compressed to under 100 MB','Named Unit6_FirstnameSurname_IDnumber','Using the Adjusted Assessment deadline? Emailed gcdadmin@arts.ac.uk at least 2 weeks before the standard deadline','Checked the deadline on Moodle › Stage 2 › Unit 6: Submission area and dates, and ready to upload'];
 const KEY = 'u6handin-2627';
 let st = {}; try { st = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch(e) { st = {}; }
 const chk = document.getElementById('chk');
