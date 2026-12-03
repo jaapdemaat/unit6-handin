@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 6 Hand-in Guidance — BA GCD Stage 2 — 26/27</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   STAGE 2 BRIEF TEMPLATE
+   To make a new brief: change the four platform colours below,
+   then replace the content inside each <section>.
+   ========================================================= */
+:root{
+  --platform:#00A984;        /* Information & Systems green (from the PDF brief) */
+  --platform-deep:#00785E;
+  --platform-tint:#E6F6F2;
+  --platform-tint-2:#C9EDE3;
+  --ink:#111111; --body:#2b2b2b; --muted:#6b6b6b; --line:#e3e3e3; --fill:#f6f6f6;
+  --sans:'Roboto','Helvetica Neue',Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-weight:300;color:var(--body);line-height:1.6;background:#fff;font-size:17px}
+a{color:var(--platform-deep)}
+a:hover{color:var(--platform)}
+strong,b{font-weight:500;color:var(--ink)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 28px}
+
+/* running header, like the PDF */
+.running{border-bottom:1px solid var(--ink);font-size:.78rem;padding:10px 0}
+.running .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.running b{font-weight:500}
+
+/* title block */
+header.top{padding:40px 0 30px}
+.platform-tag{display:inline-block;font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--platform-deep);background:var(--platform-tint);border-radius:999px;padding:4px 12px;margin-bottom:16px}
+h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;font-weight:500;color:var(--platform);margin:0 0 10px;letter-spacing:-.01em}
+.subtitle{font-size:clamp(1.15rem,2.2vw,1.6rem);font-weight:300;color:var(--platform);margin:0 0 26px;max-width:900px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.facts div{padding:12px 16px 12px 0}
+.facts span{display:block;font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.facts b{font-size:.98rem}
+
+/* three-column layout: contents | main | essentials (like the PDF sidebar) */
+.layout{display:grid;grid-template-columns:1fr;gap:40px;padding-bottom:80px}
+@media(min-width:900px){.layout{grid-template-columns:200px minmax(0,1fr)}}
+@media(min-width:1200px){.layout{grid-template-columns:200px minmax(0,1fr) 300px}}
+.toc{display:none}
+@media(min-width:900px){.toc{display:block;position:sticky;top:20px;align-self:start}}
+.toc h2,.aside h2{font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:0 0 10px}
+.toc ul{list-style:none;margin:0;padding:0;border-left:1px solid var(--line)}
+.toc a{display:block;padding:6px 0 6px 14px;margin-left:-1px;border-left:2px solid transparent;text-decoration:none;color:var(--body);font-size:.9rem}
+.toc a:hover{color:var(--platform-deep)}
+.toc a.active{border-left-color:var(--platform);color:var(--ink);font-weight:500}
+
+/* sections */
+main section{padding-top:8px;margin-bottom:48px;scroll-margin-top:20px}
+h2.sec{font-size:1.05rem;font-weight:500;color:var(--ink);margin:0 0 16px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+main p{margin:0 0 14px;max-width:72ch}
+.lead p{font-size:1.15rem;line-height:1.65;color:var(--ink)}
+.lead p + p{text-indent:1.6em}
+.hl{color:var(--platform-deep);font-weight:500}
+
+/* intro figure */
+.intro-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:start}
+@media(min-width:760px){.intro-grid{grid-template-columns:minmax(0,1fr) 220px}}
+figure{margin:0}
+figcaption{font-size:.8rem;color:var(--muted);margin-top:8px}
+figcaption b{font-weight:500;color:var(--ink)}
+
+/* deliverables */
+.deliv{list-style:none;margin:0;padding:0;counter-reset:d;display:grid;gap:10px}
+.deliv li{counter-increment:d;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:start;border:1px solid var(--line);border-radius:10px;padding:14px 16px;background:#fff}
+.deliv li::before{content:counter(d);width:32px;height:32px;border-radius:50%;background:var(--platform);color:#fff;font-weight:500;display:flex;align-items:center;justify-content:center}
+.deliv .t{display:block;font-weight:500;color:var(--ink)}
+.deliv .d{display:block;font-size:.92rem}
+.wk{font-size:.72rem;font-weight:500;white-space:nowrap;color:var(--platform-deep);background:var(--platform-tint);border-radius:999px;padding:3px 10px;align-self:center}
+@media(max-width:600px){.deliv li{grid-template-columns:36px 1fr}.deliv .wk{grid-column:2;justify-self:start}}
+
+/* schedule overview strip */
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0 0 22px}
+.strip a{display:block;text-decoration:none;padding:12px 12px 14px;border-left:1px solid var(--line);color:var(--body);transition:background .15s}
+.strip a:first-child{border-left:none}
+.strip a:hover{background:var(--platform-tint)}
+.strip .n{display:block;font-size:.7rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--platform-deep)}
+.strip .t{display:block;font-weight:500;color:var(--ink);font-size:.9rem;line-height:1.25;margin:4px 0}
+.strip .o{display:block;font-size:.76rem;color:var(--muted);line-height:1.3}
+@media(max-width:700px){.strip{grid-template-columns:1fr}.strip a{border-left:none;border-top:1px solid var(--line)}.strip a:first-child{border-top:none}}
+
+/* week cards */
+.week{border-top:1px solid var(--line);padding:18px 0 6px;scroll-margin-top:20px}
+.week .n{font-size:.8rem;color:var(--muted)}
+.week h3{font-size:1.15rem;font-weight:500;color:var(--ink);margin:2px 0 0}
+.week .sub{font-style:italic;margin:0 0 8px}
+.when{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.when span{font-size:.78rem;background:var(--fill);border-radius:6px;padding:3px 9px}
+.extra{border-left:3px solid var(--platform);background:var(--platform-tint);border-radius:0 8px 8px 0;padding:10px 14px;margin:0 0 12px;font-size:.92rem}
+.extra b{color:var(--platform-deep)}
+.week .desc{padding-left:1.6em}
+
+/* documenting */
+.doc-grid{display:grid;grid-template-columns:1fr;gap:24px}
+@media(min-width:760px){.doc-grid{grid-template-columns:repeat(3,1fr)}}
+.doc-grid h3{font-size:.95rem;font-weight:500;color:var(--ink);margin:0 0 6px}
+.doc-grid ul{margin:0 0 14px;padding-left:1.1em;font-size:.93rem}
+.doc-grid p{font-size:.93rem}
+
+/* essentials aside, like the PDF's right column */
+.aside{font-size:.85rem}
+@media(min-width:1200px){.aside{position:sticky;top:20px;align-self:start}}
+.box-card{border-top:1px solid var(--ink);padding:10px 0 14px}
+.box-card h3{font-size:.85rem;font-weight:500;color:var(--ink);margin:0 0 4px}
+.box-card p{margin:0 0 8px}
+.box-card ul{margin:0;padding-left:1em}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:.75rem;background:var(--platform-tint);color:var(--platform-deep);font-weight:500;border-radius:999px;padding:3px 10px}
+
+footer{border-top:1px solid var(--ink);padding:14px 0 40px;font-size:.78rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media print{.toc{display:none}.layout{grid-template-columns:1fr}.aside{position:static}}
+
+/* ---- hand-in specific ---- */
+.lo-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:760px){.lo-grid{grid-template-columns:repeat(3,1fr)}}
+.lo{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fff;border-top:4px solid var(--c)}
+.lo .k{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.lo .k b{font-size:1.3rem;color:var(--c)}
+.lo .k span{font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.lo p{font-size:.93rem;margin:0}
+.note{font-size:.85rem;color:var(--muted)}
+.callout{border-left:3px solid var(--platform);background:var(--platform-tint);border-radius:0 10px 10px 0;padding:14px 18px;margin:0 0 16px}
+.callout b{color:var(--platform-deep)}
+.callout p{margin:0 0 8px}.callout p:last-child{margin:0}
+/* storyboard */
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;font-size:.82rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;background:var(--c);display:inline-block}
+.sb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+@media(min-width:760px){.sb{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.pg{font-family:var(--sans);text-align:left;aspect-ratio:16/9;border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px 7px;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .12s,box-shadow .12s,opacity .15s}
+.pg::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
+.pg .num{font-size:.68rem;font-weight:500;color:var(--muted);padding-left:4px}
+.pg .lab{font-size:.78rem;font-weight:500;line-height:1.15;color:var(--ink);padding-left:4px}
+.pg.start{background:color-mix(in srgb,var(--c) 14%,#fff)}
+.pg:hover,.pg:focus-visible{transform:translateY(-2px);box-shadow:0 4px 12px rgba(0,0,0,.08);outline:none}
+.sb.dim .pg:not(.on){opacity:.35}
+.pg.on{box-shadow:0 0 0 2px var(--c)}
+.sb-proj{grid-column:1/-1;font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-top:6px}
+.sb-info{margin-top:14px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--platform);border-radius:10px;padding:14px 16px;min-height:84px}
+.sb-info b{display:block;color:var(--ink)}
+.sb-info span{font-size:.92rem}
+/* steps */
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 50px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--platform);color:#fff;font-weight:500;display:flex;align-items:center;justify-content:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:15px;top:36px;bottom:4px;width:2px;background:var(--platform-tint-2)}
+.steps li>b{display:block}
+.steps strong{font-weight:600;color:var(--ink)}
+/* spec table */
+.spec{width:100%;border-collapse:collapse;font-size:.93rem;margin:0 0 16px}
+.spec th{text-align:left;font-weight:500;color:var(--muted);width:38%;padding:10px 12px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+.spec td{padding:10px 0;border-top:1px solid var(--line);color:var(--ink)}
+code.fn{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;background:var(--fill);border-radius:5px;padding:2px 6px}
+.copy{font-family:var(--sans);font-size:.75rem;font-weight:500;margin-left:8px;border:1px solid var(--platform-tint-2);background:#fff;color:var(--platform-deep);border-radius:6px;padding:2px 9px;cursor:pointer}
+.copy.done{background:var(--platform-deep);color:#fff}
+/* faq + checklist */
+details.faq{border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 10px;background:#fff}
+details.faq summary{cursor:pointer;font-weight:500;color:var(--ink)}
+details.faq[open] summary{margin-bottom:8px}
+details.faq p{font-size:.95rem}
+details.faq ul{font-size:.95rem;margin:0 0 10px}
+details.faq li{margin-bottom:6px}
+.qgroup{margin-top:18px}
+.check{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.check li{border-top:1px solid var(--line)}.check li:first-child{border-top:none}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:12px 16px;cursor:pointer}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--platform);flex:0 0 auto}
+.check input:checked + span{color:var(--muted);text-decoration:line-through}
+.progress{font-size:.85rem;color:var(--muted);margin-top:8px}
+
+.sb-g{font-size:.72rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 8px}
+.sb-row{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:700px){.sb-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sbk{border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;background:#fff;padding:12px 14px;display:flex;flex-direction:column}
+.sbk-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:4px}
+.sbk-h span{font-size:.72rem;color:var(--muted);font-weight:500;white-space:nowrap}
+.sbk-h b{font-size:.92rem;color:var(--c);order:-1}
+.sb-t{font-size:.82rem;font-style:italic;color:var(--body);margin:0 0 10px}
+.ths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:auto}
+.th{font-family:var(--sans);aspect-ratio:16/9;border:1px dashed #c8c8c8;border-radius:5px;background:var(--fill);cursor:pointer;position:relative;text-align:left;padding:4px 6px;overflow:hidden;transition:border-color .15s,background .15s}
+.th:hover,.th:focus-visible{border-color:var(--c);outline:none}
+.th-n{font-size:.7rem;font-weight:500;color:var(--muted)}
+.th-note{display:block;font-size:.66rem;line-height:1.2;color:var(--ink);margin-top:2px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.th.has{border-style:solid;border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.th.has .th-n{color:var(--c)}
+.th.sel{box-shadow:0 0 0 2px var(--c);border-color:var(--c)}
+.editor{border:1px solid var(--line);border-left:4px solid var(--platform);border-radius:10px;padding:14px 16px;margin-top:14px;background:#fff;position:sticky;bottom:12px;box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.editor label{display:block;margin-bottom:8px}
+.editor label span{display:block;font-size:.85rem;color:var(--muted);font-style:italic}
+.editor textarea{width:100%;font-family:var(--sans);font-size:.95rem;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical}
+.editor textarea:focus{outline:2px solid var(--platform-tint-2);border-color:var(--platform)}
+.ed-ctrl,.sb-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ed-ctrl button,.sb-bar button{font-family:var(--sans);font-size:.85rem;font-weight:500;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--ink)}
+.ed-ctrl button:hover,.sb-bar button:hover{border-color:var(--platform)}
+button.link{border:none !important;background:none !important;color:var(--platform-deep) !important;text-decoration:underline}
+#sb-count{font-size:.85rem;color:var(--muted);margin-right:auto}
+@media print{body *{visibility:hidden}#storyboard,#storyboard *{visibility:visible}#storyboard{position:absolute;left:0;top:0;width:100%}.editor,.sb-bar,.callout{display:none}.th-note{-webkit-line-clamp:unset}}
+
+@media(min-width:1200px){.layout{grid-template-columns:200px minmax(0,1fr)}}
+main{max-width:1000px}
+/* consistent cards: no coloured top bars */
+.lo{border:1px solid var(--line) !important;border-top:1px solid var(--line) !important;border-radius:10px}
+.lo .k b{color:var(--platform-deep) !important}
+
+.sbx{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;border-top:1px solid var(--ink);padding-top:12px}
+@media(min-width:760px){.sbx{grid-template-columns:repeat(8,minmax(0,1fr))}}
+.sl{font-family:var(--sans);text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:0;cursor:pointer;display:flex;flex-direction:column;overflow:hidden;transition:border-color .15s,box-shadow .15s,opacity .15s}
+.sl-h{display:block;padding:7px 8px 6px;border-bottom:1px solid var(--line);min-height:44px}
+.sl-h b{display:block;font-size:.74rem;font-weight:500;color:var(--ink)}
+.sl-h i{display:block;font-size:.68rem;color:var(--muted);line-height:1.2}
+.sl-b{display:block;aspect-ratio:4/3;padding:7px 8px}
+.sl.st .sl-b{background:var(--platform-tint)}
+.sl-tag{font-size:.7rem;font-style:italic;color:var(--platform-deep);line-height:1.25;display:block}
+.sl:hover,.sl:focus-visible{border-color:var(--platform);outline:none}
+.sbx.dim .sl{opacity:.35}
+.sbx.dim .sl.on{opacity:1;border-color:var(--platform);box-shadow:0 0 0 1px var(--platform)}
+.sbx-info{margin-top:14px;background:var(--platform-tint);border-left:3px solid var(--platform);border-radius:0 10px 10px 0;padding:14px 18px;min-height:90px}
+.sbx-info b{display:block;color:var(--platform-deep);margin-bottom:3px;font-weight:500}
+.sbx-info span{font-size:.95rem;color:var(--ink)}
+.toc-phase{font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--platform-deep);margin:16px 0 4px}
+.phase{display:flex;align-items:baseline;gap:10px;margin:8px 0 22px;padding:10px 0;border-top:3px solid var(--platform)}
+.phase b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--platform);color:#fff;font-size:.85rem;font-weight:600;align-self:center}
+.phase span{font-size:1.35rem;font-weight:600;color:var(--platform-deep)}
+.phase i{font-style:normal;color:var(--muted);font-size:.9rem}
+.dates{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:0 0 12px}
+.date{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.date span{display:block;font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:4px}
+.date b{display:block;font-size:1rem;color:var(--ink);line-height:1.3}
+.date i{display:block;font-style:normal;font-size:.82rem;color:var(--muted);margin-top:2px}
+.date.main{border-color:var(--platform);background:var(--platform-tint)}
+.date.main b{color:var(--platform-deep)}
+.sub3{font-size:.95rem;font-weight:500;color:var(--ink);margin:18px 0 8px}
+
+.fig-ex{border:1px solid var(--line);border-radius:10px;background:#fff;padding:14px 16px;margin:0 0 12px}
+.fig-ex .img{aspect-ratio:16/5;border-radius:6px;background:repeating-linear-gradient(45deg,var(--fill),var(--fill) 10px,#ececec 10px,#ececec 20px);display:flex;align-items:center;justify-content:center;font-size:.8rem;color:var(--muted)}
+.fig-ex .cap{font-size:.9rem;color:var(--ink);margin:8px 0 0}
+.fig-ex .cap b{color:var(--platform-deep)}
+.fig-ex .lbl{display:block;font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:8px}
+</style>
+</head>
+<body>
+<div class="running"><div class="wrap"><b>Central Saint Martins | BA Graphic Communication Design</b><span>Stage 2 | Unit 6 · 26—27</span></div></div>
+
+<header class="top">
+  <div class="wrap">
+    <span class="platform-tag">Unit 6 · Hand-in</span>
+    <h1>Unit 6 Hand-in Guidance</h1>
+    <p class="subtitle">A portfolio summarising a completed set of projects, including documentation of your development process and outcomes, digitally presented and submitted online.</p>
+    <div class="facts">
+      <div><span>Format</span><b>One PDF portfolio</b></div>
+      <div><span>Page size</span><b>1920 × 1080 px, landscape</b></div>
+      <div><span>Length</span><b>Up to 26 pages</b></div>
+      <div><span>File size</span><b>Under 100 MB</b></div>
+      <div><span>Submit</span><b>Online via Moodle (Turnitin)</b></div>
+      <!-- DATES: update each year (see #dates section for full list) -->
+      <div><span>Deadline</span><b>Tue 26 Jan 2027, before 13:00</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="wrap layout">
+  <nav class="toc" aria-label="Contents">
+    <h2>Contents</h2>
+    <ul>
+      <li><a href="#dates">📅 Key dates</a></li>
+    </ul>
+    <p class="toc-phase">1 · Plan</p>
+    <ul>
+      <li><a href="#outcomes">Learning outcomes</a></li>
+      <li><a href="#include">What to include</a></li>
+      <li><a href="#storyboard">Portfolio storyboard</a></li>
+      <li><a href="#start">How do I start?</a></li>
+    </ul>
+    <p class="toc-phase">2 · Make</p>
+    <ul>
+      <li><a href="#setup">Set up &amp; compress</a></li>
+      <li><a href="#others">Crediting others’ work</a></li>
+      <li><a href="#video">Sharing video files</a></li>
+      <li><a href="#learn">Online learning</a></li>
+    </ul>
+    <p class="toc-phase">3 · Submit</p>
+    <ul>
+      <li><a href="#checklist">Before you submit</a></li>
+      <li><a href="#upload">How to upload</a></li>
+    </ul>
+    <p class="toc-phase">4 · After you submit</p>
+    <ul>
+      <li><a href="#assessment">How it’s assessed</a></li>
+      <li><a href="#deadlines">Late work, ECs &amp; adjustments</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <section id="dates">
+      <!-- DATES: update each year. Also in: summary bar, upload table, assessment step 3, checklist. EC/ISA/PCSA: never dates, only +1 week / +2 weeks -->
+      <h2 class="sec">Key dates</h2>
+      <div class="dates">
+        <div class="date main"><span>Hand-in deadline</span><b>Tue 26 January 2027</b><i>before 13:00 (UK time)</i></div>
+        <div class="date"><span>Indicative grade + feedback</span><b>By Tue 16 February 2027</b><i>in Assessment Feedback</i></div>
+        <div class="date"><span>Final grade</span><b>Within two weeks of the Exam Board</b><i>in MyAssessments</i></div>
+      </div>
+      <p class="note">If a date on Moodle ever differs from this page, follow Moodle: <b>Stage 2 › Unit 6: Submission area and dates</b>.</p>
+    </section>
+
+    <div class="phase"><b>1</b><span>Plan</span><i>what to make</i></div>
+
+    <section id="outcomes">
+      <h2 class="sec">Learning outcomes</h2>
+      <p>Upon successful completion of this unit you will be able to demonstrate to an appropriate level:</p>
+      <div class="lo-grid">
+        <div class="lo" style="--c:#00A984"><div class="k"><b>LO1</b><span>AC Enquiry</span></div><p>Investigate and critically evaluate a diverse range of media and methods appropriate to your chosen Platforms.</p></div>
+        <div class="lo" style="--c:#2F6FDE"><div class="k"><b>LO2</b><span>AC Process</span></div><p>Develop your practice through iterative and interrogative experimentation appropriate to your chosen platforms.</p></div>
+        <div class="lo" style="--c:#C2410C"><div class="k"><b>LO3</b><span>AC Communication</span></div><p>Test media and messages to effectively communicate with relevant audiences.</p></div>
+      </div>
+      <p class="note" style="margin-top:10px">AC = Assessment Criteria. See <a href="https://www.arts.ac.uk/study-at-ual/course-regulations/assessment" target="_blank" rel="noopener">UAL assessment regulations →</a></p>
+    </section>
+
+    <section id="include">
+      <h2 class="sec">What to include</h2>
+      <p><b>Up to 26 pages. Fewer is fine if it’s well edited.</b> One PDF, covering both projects.</p>
+      <ul>
+        <li><b>A title page for each project</b>, with your full name, the platform, the brief and/or a short description to introduce your project.</li>
+        <li><b>Short annotations</b> (approx. 50–75 words) throughout, with clear imagery, to communicate your learning journey succinctly.</li>
+        <li><b>2 pages on Lectures &amp; Debates</b> (see below).</li>
+      </ul>
+      <div class="callout">
+        <p><b>Lectures &amp; Debates</b></p>
+        <p>Include 2 pages reflecting on lectures and debates from this Unit. Focus on sessions that significantly influenced your:</p>
+        <ul style="margin:0 0 8px"><li>understanding of contemporary and emerging trends in Graphic Communication Design</li><li>perspective on your role and responsibilities as a design practitioner in today’s society</li></ul>
+        <p>Select the lectures that resonated most with you (all recordings and slides are in the <a href="https://padlet.com/artslondon/stage-2-lecture-2026-27-njr6wkp9jubs7brf" target="_blank" rel="noopener">Stage 2 lecture archive →</a>). What insights did they provide? This can be presented in any shape or form: a diagram, mind map, visual or short textual essay, typographic exploration, timeline, or any other format that demonstrates engagement creatively and effectively.</p>
+      </div>
+    </section>
+
+    <section id="storyboard">
+      <h2 class="sec">Portfolio storyboard</h2>
+      <p>A suggested structure if you use all 26 pages: a flexible guideline, not a template you must strictly follow. Tap any page to see what it should show.</p>
+      <div class="sbx" id="sbx"><button type="button" class="sl st" data-p="1" data-k="title"><span class="sl-h"><b>Page 1</b><i>Platform Project 1</i></span><span class="sl-b"><span class="sl-tag">Title page</span></span></button><button type="button" class="sl st" data-p="2" data-k="lo1"><span class="sl-h"><b>Page 2</b></span><span class="sl-b"><span class="sl-tag">LO1 · Investigate</span></span></button><button type="button" class="sl" data-p="3" data-k="lo1"><span class="sl-h"><b>Page 3</b></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="4" data-k="lo1"><span class="sl-h"><b>Page 4</b></span><span class="sl-b"></span></button><button type="button" class="sl st" data-p="5" data-k="lo2"><span class="sl-h"><b>Page 5</b></span><span class="sl-b"><span class="sl-tag">LO2 · Develop</span></span></button><button type="button" class="sl" data-p="6" data-k="lo2"><span class="sl-h"><b>Page 6</b></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="7" data-k="lo2"><span class="sl-h"><b>Page 7</b></span><span class="sl-b"></span></button><button type="button" class="sl st" data-p="8" data-k="lo3"><span class="sl-h"><b>Page 8</b></span><span class="sl-b"><span class="sl-tag">LO3 · Test</span></span></button><button type="button" class="sl" data-p="9" data-k="lo3"><span class="sl-h"><b>Page 9</b></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="10" data-k="lo3"><span class="sl-h"><b>Page 10</b></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="11" data-k="final"><span class="sl-h"><b>Page 11</b><i>Final Outcome Project 1</i></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="12" data-k="final"><span class="sl-h"><b>Page 12</b><i>Final Outcome Project 1</i></span><span class="sl-b"></span></button><button type="button" class="sl st" data-p="13" data-k="title"><span class="sl-h"><b>Page 13</b><i>Platform Project 2</i></span><span class="sl-b"><span class="sl-tag">Title page</span></span></button><button type="button" class="sl st" data-p="14" data-k="lo1"><span class="sl-h"><b>Page 14</b></span><span class="sl-b"><span class="sl-tag">LO1 · Investigate</span></span></button><button type="button" class="sl" data-p="15" data-k="lo1"><span class="sl-h"><b>Page 15</b></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="16" data-k="lo1"><span class="sl-h"><b>Page 16</b></span><span class="sl-b"></span></button><button type="button" class="sl st" data-p="17" data-k="lo2"><span class="sl-h"><b>Page 17</b></span><span class="sl-b"><span class="sl-tag">LO2 · Develop</span></span></button><button type="button" class="sl" data-p="18" data-k="lo2"><span class="sl-h"><b>Page 18</b></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="19" data-k="lo2"><span class="sl-h"><b>Page 19</b></span><span class="sl-b"></span></button><button type="button" class="sl st" data-p="20" data-k="lo3"><span class="sl-h"><b>Page 20</b></span><span class="sl-b"><span class="sl-tag">LO3 · Test</span></span></button><button type="button" class="sl" data-p="21" data-k="lo3"><span class="sl-h"><b>Page 21</b></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="22" data-k="lo3"><span class="sl-h"><b>Page 22</b></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="23" data-k="final"><span class="sl-h"><b>Page 23</b><i>Final Outcome Project 2</i></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="24" data-k="final"><span class="sl-h"><b>Page 24</b><i>Final Outcome Project 2</i></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="25" data-k="ld"><span class="sl-h"><b>Page 25</b><i>Lectures &amp; Debates</i></span><span class="sl-b"></span></button><button type="button" class="sl" data-p="26" data-k="ld"><span class="sl-h"><b>Page 26</b><i>Lectures &amp; Debates</i></span><span class="sl-b"></span></button></div>
+      <div class="sbx-info" id="sbx-info" aria-live="polite"><b>Tap a page</b><span>Each project starts with a title page, then works through LO1, LO2 and LO3, and ends with two pages for the final outcome. Pages 25–26 are for Lectures &amp; Debates.</span></div>
+    </section>
+
+    <section id="start">
+      <h2 class="sec">How do I start?</h2>
+      <ol class="steps">
+        <li><b>Revisit your Pecha Kucha</b>Look back at your Pecha Kucha presentation and preparation for Project 1, and use the same approach: start with a storyboard before creating your digital document.</li>
+        <li><b>Work out the structure</b>Use the storyboard above as a starting point.</li>
+        <li><b>Plan each page</b>Consider the narrative for each page and section, and which images you’ll add. As with the Pecha Kucha, carefully consider what text is essential: avoid long essays, stay focused, and be specific.</li>
+        <li><b>Build it in InDesign</b>Once you’ve planned every page, you’re ready to begin your InDesign file.</li>
+        <li><b>Make it clear</b>Clarity is key. Consider adding a table of contents, page numbering, running headers, diagrams and learning maps. Put yourself in the shoes of the assessors: how do you create a clear narrative and evidence the learning outcomes?</li>
+        <li><b>Swap with a peer</b>It can be refreshing hearing how others are getting on. Ask others to look at your PDF and offer the same in return. You are all well equipped to give each other constructive and meaningful feedback!</li>
+      </ol>
+    </section>
+
+    <div class="phase"><b>2</b><span>Make</span><i>build your PDF</i></div>
+
+    <section id="setup">
+      <h2 class="sec">Set up &amp; compress</h2>
+      <p>Unit 6 portfolio PDFs are displayed and assessed on screen. We recommend creating a document in InDesign (File › New › Document) with these landscape dimensions:</p>
+      <table class="spec"><tbody>
+        <tr><th>Width</th><td>1920 pixels</td></tr>
+        <tr><th>Height</th><td>1080 pixels</td></tr>
+        <tr><th>Maximum file size</th><td>Under 100 MB</td></tr>
+      </tbody></table>
+      <p><b>How to compress your portfolio PDF.</b> Because your portfolio will be viewed on screen, it can be compressed, and it must be less than 100 MB. Use Adobe Acrobat › Save As › Reduce file size, or compress each of your images before importing them.</p>
+      <div class="callout"><p>This is good professional practice: you’d always compress PDFs before sending them to studios or clients. Large file sizes can suggest a lack of technical competence.</p></div>
+    </section>
+
+    <section id="others">
+      <h2 class="sec">Crediting other people’s work</h2>
+      <p>If your portfolio includes <b>anything made by someone else</b> (an image, a reference, a practitioner’s work, or work by teammates from a group project), you must credit it.</p>
+      <div class="callout"><p><b>Presenting someone else’s work as your own, without crediting it, may be treated as academic misconduct.</b> This includes work by your teammates in group projects: show clearly what they made, and what your role was.</p></div>
+      <p>Credit it in a <b>caption</b>, using the same structure as Cite Them Right Harvard:</p>
+      <ol>
+        <li>Number every image in the order it appears: Figure 1, Figure 2…</li>
+        <li>Start the caption with “Figure”, the number, then a description.</li>
+        <li>If it’s someone else’s work, end the caption with the source in round brackets.</li>
+      </ol>
+      <div class="fig-ex">
+        <span class="lbl">Someone else’s work</span>
+        <div class="img" aria-hidden="true">image</div>
+        <p class="cap"><b>Figure 4</b> Dunstanburgh Castle, Northumberland (Source: R. Pears, 2019)</p>
+      </div>
+      <div class="fig-ex">
+        <span class="lbl">Group work</span>
+        <div class="img" aria-hidden="true">image</div>
+        <p class="cap"><b>Figure 9</b> Poster series for the group exhibition. My role: typography and layout; photography by A. Student and B. Student (Source: group project, 2026)</p>
+      </div>
+      <p><b>Your portfolio doesn’t need a reference list or bibliography.</b> The captions do the job.</p>
+      <details class="faq"><summary>What is academic misconduct?</summary>
+        <p>Academic misconduct is any form of academic cheating where you do something, or help someone else to do something, which gives an unfair academic advantage.</p>
+        <p>This includes plagiarism, which means taking someone else’s ideas or work and pretending they are your own. This includes presenting work made with generative AI as your own without acknowledging it. To avoid this, you will need to carefully reference your work.</p>
+        <ul>
+          <li>For guidance on the use of generative AI: <a href="https://www.arts.ac.uk/about-ual/learning-and-teaching/digital-learning/ai-and-education/student-guide-to-generative-ai" target="_blank" rel="noopener">UAL Student guide to generative AI →</a></li>
+          <li>For guidance on avoiding academic misconduct: <a href="https://www.arts.ac.uk/study-at-ual/course-regulations/referencing-and-academic-misconduct" target="_blank" rel="noopener">Referencing and academic misconduct →</a></li>
+          <li>For help with referencing: <a href="https://arts.ac.libguides.com/referencing" target="_blank" rel="noopener">Library services: How to reference →</a></li>
+        </ul>
+      </details>
+      <p class="note">More on captions and referencing: <a href="https://jaapdemaat.github.io/unit5-workshops/referencing/#ref-images" target="_blank" rel="noopener">Referencing in Harvard style →</a></p>
+    </section>
+
+    <section id="video">
+      <h2 class="sec">📺 Sharing video files for assessment</h2>
+      <p>Watch the instruction tutorial for how to share any video files via links in your portfolio PDF: <a href="https://ual.cloud.panopto.eu/Panopto/Pages/Viewer.aspx?id=f661505f-5e96-44c5-9fe2-b39200de6688" target="_blank" rel="noopener">Sharing video files tutorial →</a></p>
+      <p>In addition to sharing individual file links in your portfolio, we also recommend that you share your <b>Unit 6 folder on OneDrive</b> with the tutor who is due to assess your Unit 6 work. This is the folder we asked you to set up on OneDrive at the start of the Unit, as a place to store all your project development work and outcomes.</p>
+      <p>Quick video guides on setting up OneDrive, both on Microsoft’s <a href="https://support.microsoft.com/en-gb/onedrive/training/onedrive-video-tutorials" target="_blank" rel="noopener">OneDrive video tutorials →</a> page:</p>
+      <ul>
+        <li><b>OneDrive for Web</b> (3:13 minutes)</li>
+        <li><b>Share and collaborate with OneDrive</b> (2:24 minutes)</li>
+      </ul>
+    </section>
+
+    <section id="learn">
+      <h2 class="sec">😊 Online learning: build your skills</h2>
+      <p>A set of online learning materials to help you get the skills you need to prepare your Unit 6 assessment portfolio 👇</p>
+      <details class="faq"><summary>Show the 5 tutorials</summary>
+        <ul>
+          <li><a href="https://www.linkedin.com/learning/indesign-2025-essential-training/indesign-learn-the-fundamentals-24949206?contextUrn=urn%3Ali%3AlearningCollection%3A7133530401460899840&amp;u=57077561" target="_blank" rel="noopener">InDesign 2025 Essential Training →</a>: introduces the basics of the software you will need to know (and more).</li>
+          <li><a href="https://www.linkedin.com/learning/indesign-cc-designing-a-magazine-layout/packaging-and-archiving-the-project?contextUrn=urn%3Ali%3AlearningCollection%3A7133530401460899840&amp;standalone=true&amp;u=57077561" target="_blank" rel="noopener">Packaging and archiving the project →</a>: introduces a way to back up your InDesign files as you work on them. Important for when you come to build your portfolio at the end of the Unit.</li>
+          <li><a href="https://www.linkedin.com/learning/affinity-publisher-essential-training/create-hyperlinks?contextUrn=urn%3Ali%3AlearningCollection%3A7133530401460899840&amp;standalone=true&amp;u=57077561" target="_blank" rel="noopener">Create hyperlinks →</a>: sets out how to add links to websites and OneDrive folders. Important for when you come to build your portfolio at the end of the Unit.</li>
+          <li><a href="https://www.linkedin.com/learning/typography-hierarchy-and-navigation/creating-navigation-using-analphabetic-symbols?contextUrn=urn%3Ali%3AlearningCollection%3A7133530401460899840&amp;u=57077561" target="_blank" rel="noopener">Typography: hierarchy and navigation →</a>: introduces some basic principles about levels of importance and the effective management of information, so that a reader can successfully engage with your work.</li>
+          <li><a href="https://www.linkedin.com/learning/typography-working-with-grids/welcome?contextUrn=urn%3Ali%3AlearningCollection%3A7133530401460899840&amp;u=57077561" target="_blank" rel="noopener">Typography: working with grids (chapter 1) →</a>: elaborates on the principles of grids, with some practical notes on how to set up the guides you will need when designing your portfolio.</li>
+        </ul>
+      </details>
+    </section>
+
+    <div class="phase"><b>3</b><span>Submit</span><i>check and hand in</i></div>
+
+    <section id="checklist">
+      <h2 class="sec">Before you submit</h2>
+      <ul class="check" id="check">
+        <li><label><input type="checkbox"><span>One PDF containing both projects</span></label></li>
+        <li><label><input type="checkbox"><span>Up to 26 pages, landscape 1920 × 1080 px</span></label></li>
+        <li><label><input type="checkbox"><span>A title page for each project: full name, platform, brief and/or short description</span></label></li>
+        <li><label><input type="checkbox"><span>Short annotations (approx. 50–75 words) with clear imagery</span></label></li>
+        <li><label><input type="checkbox"><span>Evidence for LO1, LO2 and LO3 in each project</span></label></li>
+        <li><label><input type="checkbox"><span>2 pages on Lectures &amp; Debates</span></label></li>
+        <li><label><input type="checkbox"><span>Every image or piece of work by someone else, including teammates, has a numbered caption with its source</span></label></li>
+        <li><label><input type="checkbox"><span>Compressed to under 100 MB</span></label></li>
+        <li><label><input type="checkbox"><span>Named Unit6_FirstnameSurname_IDnumber</span></label></li>
+        <li><label><input type="checkbox"><span>Using the Adjusted Assessment deadline? Emailed gcdadmin@arts.ac.uk at least 2 weeks before the standard deadline</span></label></li>
+        <li><label><input type="checkbox"><span>Ready to upload to Moodle › Stage 2 › Unit 6: Submission area and dates, before 13:00 on Tuesday 26 January 2027</span></label></li>
+      </ul>
+      <p class="progress" id="progress" aria-live="polite">0 of 11 done</p>
+    </section>
+
+    <section id="upload">
+      <h2 class="sec">How to upload</h2>
+      <p>Log in to Moodle and go to <b>Stage 2 › Unit 6: Submission area and dates</b>.</p>
+      <table class="spec"><tbody>
+        <tr><th>Submission type</th><td>Portfolio</td></tr>
+        <tr><th>File type</th><td>PDF (maximum file size 100 MB)</td></tr>
+        <tr><th>Submission method</th><td>Online via the Turnitin/Moodle assignment</td></tr>
+        <tr><th>Deadline</th><td><b>Tuesday 26 January 2027, before 13:00 (UK time)</b></td></tr>
+        <tr><th>File name</th><td><code class="fn">Unit6_FirstnameSurname_IDnumber</code><button type="button" class="copy" data-copy="Unit6_FirstnameSurname_IDnumber">Copy</button><br><span class="note">e.g. Unit6_JoeBloggs_1234567</span></td></tr>
+      </tbody></table>
+      <p>Moodle will not accept a file over 100 MB. For technical help with online submissions or compressing your file, see the <b>Submitting your work online</b> guide on Moodle.</p>
+      <p>If you have any queries about your assessment, or problems submitting, contact the Programme Administration team: <a href="mailto:gcdadmin@arts.ac.uk">gcdadmin@arts.ac.uk</a></p>
+    </section>
+
+    <div class="phase"><b>4</b><span>After you submit</span><i>and if things go wrong</i></div>
+
+    <section id="assessment">
+      <h2 class="sec">How your portfolio is assessed</h2>
+      <p>Your portfolio is assessed against the three <a href="#outcomes">learning outcomes</a>, using the UAL Assessment Criteria, and given a letter grade on the University Marking Scale. Here’s what happens after you submit:</p>
+      <ol class="steps">
+        <li><b>Your platform tutors mark it</b>Your platform tutors assess your portfolio in pairs, against LO1, LO2 and LO3.</li>
+        <li><b>Grades are moderated for fairness</b>GCD staff who don’t teach on Unit 6, often the Stage and Course Leaders, cross-check a sample of portfolios across the platforms, so grades are fair and consistent. Any change is recorded, with the reason.</li>
+        <li><b>You receive an indicative grade and feedback</b>By <strong>Tuesday 16 February 2027</strong>, in Assessment Feedback on Moodle. This is your grade before it is confirmed. It is subject to ratification by the Exam Board, so it can still change.</li>
+        <li><b>The Exam Board confirms your grade</b>The Exam Board agrees the final grades. It also applies any late-submission penalties and Extenuating Circumstances decisions.</li>
+        <li><b>You receive your final grade</b>Your confirmed grade is released in MyAssessments within two weeks of the Exam Board.</li>
+      </ol>
+      <p class="note"><b>External Examiners:</b> at the end of the academic year, examiners from outside UAL review a sample of work from across the grade range, to check that marking is at the right level for the course.</p>
+      <p class="note">Full details: <a href="https://www.arts.ac.uk/study-at-ual/course-regulations/assessment" target="_blank" rel="noopener">UAL Course Regulations: assessment →</a></p>
+    </section>
+
+    <section id="deadlines">
+      <h2 class="sec">Late work, ECs &amp; adjusted deadlines</h2>
+      <p>All key dates are at the <a href="#dates">top of this page</a>.</p>
+      <h3 class="sub3">If you submit late</h3>
+      <table class="spec"><tbody>
+        <tr><th>On time</th><td>Your full, uncapped grade.</td></tr>
+        <tr><th>Up to 24 hours late</th><td>Your grade drops by one increment, e.g. a B- becomes a C+. Work at pass standard won’t fall below a pass (D-).</td></tr>
+        <tr><th>More than 24 hours late</th><td>Counts as a <b>non-submission</b>: you fail that attempt. You’ll be offered the chance to resubmit, but the grade will be capped.</td></tr>
+      </tbody></table>
+      <h3 class="sub3">ISA and PCSA Adjusted Assessment</h3>
+      <p>If you are registered with the Disability Service and have an <b>Individual Support Agreement (ISA)</b>, you may use the Adjusted Assessment deadline. A <b>Parenthood and Caring Support Agreement (PCSA)</b> counts in the same way as an ISA.</p>
+      <table class="spec"><tbody>
+        <tr><th>Adjusted Assessment deadline</th><td><b>+1 week</b> after the standard deadline, before 13:00</td></tr>
+      </tbody></table>
+      <div class="callout"><p><b>Tell us in advance.</b> If you intend to submit on the Adjusted Assessment deadline, email <a href="mailto:gcdadmin@arts.ac.uk">gcdadmin@arts.ac.uk</a> <b>at least 2 weeks before the standard deadline</b>.</p></div>
+      <p class="note">More information: <a href="https://www.arts.ac.uk/students/student-services/disability-and-dyslexia/disability-and-dyslexia-what-to-expect" target="_blank" rel="noopener">UAL Disability Service: what to expect →</a></p>
+      <h3 class="sub3">Extensions: EC, ISA and PCSA</h3>
+      <div class="callout">
+        <p>For Stage 2:</p>
+        <ul style="margin:0 0 8px"><li><b>EC, or ISA/PCSA:</b> a maximum extension of 1 week.</li><li><b>Both EC and ISA/PCSA:</b> a maximum extension of 2 weeks.</li></ul>
+        <p>With an extension, you must submit by your extended deadline. The 24-hour late window doesn’t apply to you.</p>
+      </div>
+      <p>Apply for Extenuating Circumstances through the online Student Portal, with supporting evidence. <b>You must claim before the hand-in deadline</b>, so don’t leave it until the last minute.</p>
+      <div class="qgroup">
+      <details class="faq"><summary>What if I am late to submit my work?</summary>
+        <p>If you are worried about submitting work late, please contact your Stage Leader as soon as possible. It is also helpful to include the Programme Administration team (<a href="mailto:gcdadmin@arts.ac.uk">gcdadmin@arts.ac.uk</a>).</p>
+        <p>Late submissions may mean that your grade will incur a penalty, so you can only achieve up to a certain level, or fail outright in some circumstances.</p>
+      </details>
+      <details class="faq"><summary>What are Extenuating Circumstances (ECs)?</summary>
+        <p>Extenuating Circumstances (ECs) are situations which are unexpected, significantly disruptive and beyond your control: for example, a serious medical problem or trauma. If something unexpected happens and you feel this will seriously affect your performance or ability to meet an assessment deadline, you can make an EC claim.</p>
+        <p><b>You must do this before the original assessment deadline.</b></p>
+        <ul>
+          <li>To make a claim: <a href="https://ualportal.arts.ac.uk/urd/sits.urd/run/SIW_LGN" target="_blank" rel="noopener">UAL Student Portal →</a></li>
+          <li>For more information: <a href="https://www.arts.ac.uk/study-at-ual/course-regulations/extenuating-circumstances" target="_blank" rel="noopener">Extenuating circumstances →</a></li>
+        </ul>
+      </details>
+      <details class="faq"><summary>What is Adjusted Assessment?</summary>
+        <p>This is for students who have an agreed Individual Support Agreement (ISA) for a Learning Difference and/or a Parenthood &amp; Caring Support Agreement (PCSA) to support them through their studies and assessments.</p>
+        <p>Adjusted Assessments can be such things as additional time, an alternative task (for example a presentation instead of an essay), or presentations to smaller groups or tutors only.</p>
+        <p><b>It is important that you request any adjusted assessment by emailing the Programme Administration team (<a href="mailto:gcdadmin@arts.ac.uk">gcdadmin@arts.ac.uk</a>) at the start of any unit or project, and at least two weeks before the standard deadline.</b></p>
+        <ul>
+          <li>For more information on ISAs: <a href="https://www.arts.ac.uk/students/student-services/disability-and-dyslexia/disability-and-dyslexia-what-to-expect" target="_blank" rel="noopener">Disability and dyslexia: what to expect →</a></li>
+          <li>For more information on PCSAs: <a href="https://www.arts.ac.uk/__data/assets/pdf_file/0032/414689/Student-parenthood-and-caring-support-guidance_v1a_11.2023.pdf" target="_blank" rel="noopener">Student parenthood and caring support guidance (PDF) →</a></li>
+        </ul>
+      </details>
+      </div>
+      <p class="note">Full details: <a href="https://www.arts.ac.uk/study-at-ual/course-regulations/assessment" target="_blank" rel="noopener">UAL Course Regulations: assessment →</a></p>
+    </section>
+
+    <section id="faq">
+      <h2 class="sec">Frequently asked questions</h2>
+      <details class="faq"><summary>How can I show my sketchbook?</summary><p>We always encourage you to present edited and curated project logs for Unit 6, because there is usually a substantial amount of work produced during the unit. If there are pages of your sketchbook that you consider pivotal in the project’s development, add a photograph or scan of them to your PDF. We don’t need to see every page of every sketchbook, and would prefer an edited, more concise overview of the project’s development in relation to the Learning Outcomes.</p></details>
+      <details class="faq"><summary>I’m struggling to fit the page count. What should I do?</summary><p>It takes a thorough editing process to generate a concise narrative of how your work has evolved. The best submissions are the ones that have been organised and edited. We recommend reading through the <a href="#outcomes">Learning Outcomes</a> and the guidance on this page again, so you know what we are looking for when assessing your work.</p><p>We highly recommend sharing your PDF with each other. You’ll be able to see when one is too overwhelming and needs editing down, and when one doesn’t evidence the work effectively. You can also share approaches to summarising your work, for example how to summarise your experimentation or your prototypes. In most cases, show visual evidence alongside short written reflections.</p></details>
+      <details class="faq"><summary>If a digital submission is primarily explained on a website, how much is needed in the PDF?</summary><p>Try to use the PDF to document your process, and external sites or links to document prototypes and outcomes only. Make the most of the simple, linear narrative of the PDF: you can guide your assessor through the development process with ease, whereas on a website or external link the narrative of your work may be much more complex to follow.</p></details>
+      <details class="faq"><summary>Can I upload multiple PDFs or a folder of studio work?</summary><p>In short: no. You’ll need to compile one portfolio PDF that contains both projects, with up to 26 pages.</p></details>
+    </section>
+
+  </main>
+
+  
+</div>
+
+<footer><div class="wrap"><span>Stage 2 | Unit 6 · Hand-in Guidance</span><span>CSM BA Graphic Communication Design / 26—27</span></div></footer>
+
+<script>
+(function(){
+var links=[].slice.call(document.querySelectorAll('.toc a'));if('IntersectionObserver' in window){var map={};links.forEach(function(l){map[l.getAttribute('href').slice(1)]=l;});
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&map[e.target.id]){links.forEach(function(l){l.classList.remove('active');});map[e.target.id].classList.add('active');}});},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('main section[id]').forEach(function(s){o.observe(s);});}
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){function ok(){b.textContent='Copied';b.classList.add('done');setTimeout(function(){b.textContent='Copy';b.classList.remove('done');},1500);}if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copy).then(ok,ok);else ok();});});
+var cs=[].slice.call(document.querySelectorAll('#check input')),pr=document.getElementById('progress');
+cs.forEach(function(c){c.addEventListener('change',function(){var n=cs.filter(function(x){return x.checked;}).length;pr.textContent=n+' of '+cs.length+' done'+(n===cs.length?' ✓ Ready to submit':'');});});
+})();
+</script>
+<script>
+(function(){var P={"1": ["title", [1], "Page 1 \u00b7 Project 1 \u00b7 Title page"], "2": ["lo1", [2, 3, 4], "Pages 2\u20134 \u00b7 Project 1 \u00b7 LO1 \u00b7 Investigate and critically evaluate"], "3": ["lo1", [2, 3, 4], "Pages 2\u20134 \u00b7 Project 1 \u00b7 LO1 \u00b7 Investigate and critically evaluate"], "4": ["lo1", [2, 3, 4], "Pages 2\u20134 \u00b7 Project 1 \u00b7 LO1 \u00b7 Investigate and critically evaluate"], "5": ["lo2", [5, 6, 7], "Pages 5\u20137 \u00b7 Project 1 \u00b7 LO2 \u00b7 Develop your practice"], "6": ["lo2", [5, 6, 7], "Pages 5\u20137 \u00b7 Project 1 \u00b7 LO2 \u00b7 Develop your practice"], "7": ["lo2", [5, 6, 7], "Pages 5\u20137 \u00b7 Project 1 \u00b7 LO2 \u00b7 Develop your practice"], "8": ["lo3", [8, 9, 10], "Pages 8\u201310 \u00b7 Project 1 \u00b7 LO3 \u00b7 Test media and messages"], "9": ["lo3", [8, 9, 10], "Pages 8\u201310 \u00b7 Project 1 \u00b7 LO3 \u00b7 Test media and messages"], "10": ["lo3", [8, 9, 10], "Pages 8\u201310 \u00b7 Project 1 \u00b7 LO3 \u00b7 Test media and messages"], "11": ["final", [11, 12], "Pages 11\u201312 \u00b7 Project 1 \u00b7 Final outcome"], "12": ["final", [11, 12], "Pages 11\u201312 \u00b7 Project 1 \u00b7 Final outcome"], "13": ["title", [13], "Page 13 \u00b7 Project 2 \u00b7 Title page"], "14": ["lo1", [14, 15, 16], "Pages 14\u201316 \u00b7 Project 2 \u00b7 LO1 \u00b7 Investigate and critically evaluate"], "15": ["lo1", [14, 15, 16], "Pages 14\u201316 \u00b7 Project 2 \u00b7 LO1 \u00b7 Investigate and critically evaluate"], "16": ["lo1", [14, 15, 16], "Pages 14\u201316 \u00b7 Project 2 \u00b7 LO1 \u00b7 Investigate and critically evaluate"], "17": ["lo2", [17, 18, 19], "Pages 17\u201319 \u00b7 Project 2 \u00b7 LO2 \u00b7 Develop your practice"], "18": ["lo2", [17, 18, 19], "Pages 17\u201319 \u00b7 Project 2 \u00b7 LO2 \u00b7 Develop your practice"], "19": ["lo2", [17, 18, 19], "Pages 17\u201319 \u00b7 Project 2 \u00b7 LO2 \u00b7 Develop your practice"], "20": ["lo3", [20, 21, 22], "Pages 20\u201322 \u00b7 Project 2 \u00b7 LO3 \u00b7 Test media and messages"], "21": ["lo3", [20, 21, 22], "Pages 20\u201322 \u00b7 Project 2 \u00b7 LO3 \u00b7 Test media and messages"], "22": ["lo3", [20, 21, 22], "Pages 20\u201322 \u00b7 Project 2 \u00b7 LO3 \u00b7 Test media and messages"], "23": ["final", [23, 24], "Pages 23\u201324 \u00b7 Project 2 \u00b7 Final outcome"], "24": ["final", [23, 24], "Pages 23\u201324 \u00b7 Project 2 \u00b7 Final outcome"], "25": ["ld", [25, 26], "Pages 25\u201326 \u00b7 Lectures & Debates"], "26": ["ld", [25, 26], "Pages 25\u201326 \u00b7 Lectures & Debates"]},T={"title": "Details your full name, the platform, the brief and/or a short description of your project. This can be for example your captions from the Open Studio.", "lo1": "How you have investigated and critically evaluated a diverse range of media and methods appropriate to your chosen Platforms.", "lo2": "How you have developed your practice through iterative and interrogative experimentation appropriate to your chosen platforms.", "lo3": "How you have tested media and messages to effectively communicate with relevant audiences.", "final": "Your final outcome: the finished work for this project.", "ld": "Reflect on the lectures and debates that significantly influenced your understanding of contemporary and emerging trends in Graphic Communication Design, and your perspective on your role and responsibilities as a design practitioner. Any shape or form: a diagram, mind map, visual or short textual essay, typographic exploration, timeline\u2026"};var box=document.getElementById('sbx'),info=document.getElementById('sbx-info');
+box.querySelectorAll('.sl').forEach(function(b){function go(){var d=P[b.dataset.p];box.classList.add('dim');box.querySelectorAll('.sl').forEach(function(x){x.classList.toggle('on',d[1].indexOf(+x.dataset.p)>-1);});
+info.innerHTML='<b>'+d[2]+'</b><span>'+T[d[0]]+'</span>';}
+b.addEventListener('mouseenter',go);b.addEventListener('focus',go);b.addEventListener('click',go);});
+box.addEventListener('mouseleave',function(){if(!box.contains(document.activeElement)){box.classList.remove('dim');}});})();
+</script>
+</body>
+</html>
